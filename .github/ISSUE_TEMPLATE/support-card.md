@@ -1,8 +1,8 @@
 ---
 name: Support card template [Gen 4X modem]
 about: Create a support card for a Gen 4X modem.
-title: <Customer Name>_<Model No>_<Modem Serial No>
-labels: support card
+title: "<Customer Name>_<Model No>_<Modem Serial No>"
+labels: ''
 assignees: MdFaez
 
 ---
