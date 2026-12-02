@@ -1,0 +1,428 @@
+name: Support card [Gen 4X modem]
+description: Create a support card for a Gen 4X modem (1 modem = 1 support card).
+title: "<Customer Name>_<Model No>_<Modem Serial No>"
+labels: ["support-card"]
+assignees:
+  - MdFaez
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Support card
+        **One modem = one support card.** Rename the title to `<Customer Name>_<Model No>_<Modem Serial No>` before submitting.
+
+        - **Production Team** completes Sections A and B when creating this support card.
+        - Production tests, software, support and pre-shipping QC (Sections C to F) are not part of this form. Each team copies its template from the Support Cards README, completes it, and posts it as a comment under this issue.
+
+        Fields you cannot fill yet can be left blank and edited in the issue later. Enter `N/A` for anything not applicable.
+
+  # ───────────────────────── A. PRODUCT RECORD ─────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        # A. Product Record _(Production Team)_
+        **Return orders:** no new modem is built. Production replaces hardware or updates software as instructed by the support team. Post a Section A and/or Section B comment (templates in the Support Cards README) to record changed dates, software versions and replacement hardware serial numbers.
+
+  - type: input
+    id: model_number
+    attributes:
+      label: "Model number"
+      placeholder: "e.g. WNC-M25MSS4x"
+    validations:
+      required: true
+
+  - type: input
+    id: serial_number
+    attributes:
+      label: "Serial number"
+      placeholder: "e.g. 20250200009"
+    validations:
+      required: true
+
+  - type: input
+    id: end_customer
+    attributes:
+      label: "End customer"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: order_type
+    attributes:
+      label: "Order type"
+      options:
+        - Work order
+        - Project order
+        - SWIS order
+      default: 0
+    validations:
+      required: true
+
+  - type: input
+    id: works_order
+    attributes:
+      label: "Link to works order (GitHub)"
+      placeholder: "https://github.com/subnero1/.../issues/..."
+
+  - type: input
+    id: shipping_date
+    attributes:
+      label: "Shipping date"
+      placeholder: "YYYY-MM-DD"
+
+  - type: input
+    id: warranty_end_date
+    attributes:
+      label: "Warranty end date"
+      description: "1 year from the shipping date."
+      placeholder: "YYYY-MM-DD"
+
+  - type: input
+    id: host_information
+    attributes:
+      label: "Host Information"
+      placeholder: "e.g. http://unet-2026-101a.local/"
+
+  - type: input
+    id: factory_unetstack_version
+    attributes:
+      label: "Factory UnetStack version"
+      placeholder: "e.g. 7.0.0-rc2/dba9a574"
+
+  - type: input
+    id: sw_version_last
+    attributes:
+      label: "Last known UnetStack version"
+      placeholder: "e.g. 7.0.0-rc2/dba9a574"
+
+  - type: input
+    id: admin_service_version
+    attributes:
+      label: "Admin service version"
+      placeholder: "e.g. v1.0.1"
+
+  - type: input
+    id: bsp_version
+    attributes:
+      label: "BSP version"
+      placeholder: "e.g. UCM-iMX8-PLUS/Nevarro/3.2.0"
+
+  - type: input
+    id: bsp_patch
+    attributes:
+      label: "BSP patch"
+      placeholder: "N/A if not applicable"
+
+  - type: input
+    id: swis_version
+    attributes:
+      label: "SWIS version (if applicable)"
+      placeholder: "N/A if not applicable"
+
+  # ───────────────────────── B. BUILD LIST ─────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        # B. Build List _(Production Team)_
+        Fill in the **serial number** of each subassembly, module and board. The part numbers shown in the field names (e.g. `PMM-0000009`) are for reference only. **Do not enter the part number.** Enter `N/A` where a part is not fitted.
+
+  - type: markdown
+    attributes:
+      value: "### B1. Modem specification"
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: "Edition"
+      description: "Silver requires Compulab (B3). Gold requires Jetson Orin Nano (B4)."
+      options:
+        - Silver
+        - Gold
+    validations:
+      required: true
+
+  - type: dropdown
+    id: configuration
+    attributes:
+      label: "Configuration"
+      options:
+        - Standalone (SC)
+        - OEM
+        - Multi-receiver (MR)
+        - Embedded (EC)
+        - Remote head (RH)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: housing
+    attributes:
+      label: "Housing type"
+      description: "Endcap serial numbers (B6) apply to Aluminium and Stainless Steel housings only."
+      options:
+        - Aluminium
+        - Stainless Steel
+        - None (no housing)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channels
+    attributes:
+      label: "Number of channels"
+      options:
+        - "1"
+        - "2"
+        - "4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: freq_band
+    attributes:
+      label: "Frequency band"
+      options:
+        - MF
+        - HF
+        - LF
+    validations:
+      required: true
+
+  - type: dropdown
+    id: storage
+    attributes:
+      label: "Storage option"
+      options:
+        - 32 GB
+        - 256 GB
+        - 1 TB
+    validations:
+      required: true
+
+  - type: input
+    id: assembly_instruction_version
+    attributes:
+      label: "Assembly instruction version"
+      placeholder: "e.g. r5.3.0"
+
+  - type: markdown
+    attributes:
+      value: "### B2. Analog-Digital Acquisition Stack (ASDQ)"
+
+  - type: input
+    id: asdq
+    attributes:
+      label: "Analog-Digital Acquisition Stack (ASDQ)"
+      placeholder: "Serial number"
+
+  - type: input
+    id: mcm
+    attributes:
+      label: "Matching circuit module"
+      placeholder: "Serial number"
+
+  - type: input
+    id: txm
+    attributes:
+      label: "Transmit module"
+      placeholder: "Serial number"
+
+  - type: input
+    id: rxm
+    attributes:
+      label: "Receiver module"
+      placeholder: "Serial number"
+
+  - type: input
+    id: gim
+    attributes:
+      label: "Grogu Interface Module (GIM-0000002)"
+      placeholder: "Serial number"
+
+  - type: input
+    id: daqm
+    attributes:
+      label: "GroguDAM (DAQM-0000011)"
+      placeholder: "Serial number"
+
+  - type: input
+    id: pmm
+    attributes:
+      label: "Power management module (PMM-0000009)"
+      placeholder: "Serial number"
+
+  - type: input
+    id: bbm
+    attributes:
+      label: "Buck Boost Module (Lite) (BBM-0000001_L)"
+      placeholder: "Serial number"
+
+  - type: markdown
+    attributes:
+      value: "### B3. Silver edition modules"
+
+  - type: input
+    id: silver_compulab
+    attributes:
+      label: "Compulab imx8 module"
+      placeholder: "Serial number, or N/A if not Silver"
+
+  - type: input
+    id: silver_nevarro
+    attributes:
+      label: "Nevarro (CBM-0000001)"
+      placeholder: "Serial number, or N/A if not Silver"
+
+  - type: markdown
+    attributes:
+      value: "### B4. Gold edition modules"
+
+  - type: input
+    id: gold_jetson
+    attributes:
+      label: "Jetson Orin Nano"
+      placeholder: "Serial number, or N/A if not Gold"
+
+  - type: input
+    id: gold_hadron
+    attributes:
+      label: "Hadron carrier board"
+      placeholder: "Serial number, or N/A if not Gold"
+
+  - type: input
+    id: gold_nvme
+    attributes:
+      label: "NVME"
+      placeholder: "Serial number, or N/A if not Gold"
+
+  - type: markdown
+    attributes:
+      value: |
+        ### B5. Co-processor
+        A co-processor adds one extra Jetson Orin Nano, Hadron carrier board, NVME and Ethernet switch to the modem.
+
+  - type: dropdown
+    id: coprocessor_fitted
+    attributes:
+      label: "Co-processor fitted?"
+      description: "If No, enter N/A in the four fields below."
+      options:
+        - "No"
+        - "Yes"
+      default: 0
+    validations:
+      required: true
+
+  - type: input
+    id: cop_jetson
+    attributes:
+      label: "Co-processor: Jetson Orin Nano"
+      placeholder: "Serial number, or N/A"
+
+  - type: input
+    id: cop_hadron
+    attributes:
+      label: "Co-processor: Hadron carrier board"
+      placeholder: "Serial number, or N/A"
+
+  - type: input
+    id: cop_nvme
+    attributes:
+      label: "Co-processor: NVME"
+      placeholder: "Serial number, or N/A"
+
+  - type: input
+    id: cop_ethernet_switch
+    attributes:
+      label: "Co-processor: Ethernet switch"
+      placeholder: "Serial number, or N/A"
+
+  - type: markdown
+    attributes:
+      value: |
+        ### B6. Housing endcaps
+        For Aluminium (SCAL) and Stainless Steel (SCST) housings only. Enter `N/A` if the housing type is None.
+
+  - type: input
+    id: bulkhead_endcap
+    attributes:
+      label: "Bulkhead endcap"
+      placeholder: "Serial number, or N/A"
+
+  - type: input
+    id: transducer_endcap
+    attributes:
+      label: "Transducer endcap"
+      placeholder: "Serial number, or N/A"
+
+  - type: markdown
+    attributes:
+      value: "### B7. Accessories"
+
+  - type: dropdown
+    id: transducer_type
+    attributes:
+      label: "Transducer type"
+      options:
+        - T257
+        - T602
+        - T582
+        - T313
+        - Others (please specify)
+    validations:
+      required: true
+
+  - type: input
+    id: transducer_type_other
+    attributes:
+      label: "Transducer type (if Others)"
+      placeholder: "Specify transducer type."
+
+  - type: input
+    id: transducer_serial
+    attributes:
+      label: "Transducer"
+      placeholder: "Serial number"
+
+  - type: dropdown
+    id: hydrophone_type
+    attributes:
+      label: "Hydrophone type"
+      options:
+        - Single
+        - Linear array
+        - Star array
+        - Others (please specify)
+        - None (no hydrophone)
+    validations:
+      required: true
+
+  - type: input
+    id: hydrophone_type_other
+    attributes:
+      label: "Hydrophone type (if Others)"
+      placeholder: "Specify hydrophone type."
+
+  - type: input
+    id: hydrophone_serial
+    attributes:
+      label: "Hydrophone(s)"
+      placeholder: "Serial number(s), or N/A. State the array number for arrays. Separate multiple with commas."
+
+  - type: markdown
+    attributes:
+      value: "### B8. Optional upgrades"
+
+  - type: input
+    id: cable_length_upgrade
+    attributes:
+      label: "Transducer cable length (remote-head configurations)"
+      description: "The standard cable length is 1 m. Only fill this in if the cable is longer than 1 m (upgrade)."
+      placeholder: "e.g. 5 m"
+
+  - type: input
+    id: hydrophone_cable_length
+    attributes:
+      label: "Hydrophone cable length"
+      description: "The standard length is 1 m (refer to drawings). Only fill this in if the cable is not the standard length."
+      placeholder: "e.g. 5 m"
